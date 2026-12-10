@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberSentry: scam, phishing and raid protection for Discord</title>
+<meta name="description" content="CyberSentry protects Discord servers from scam links, phishing, malware and raids. Free to use, with an optional Premium upgrade.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1220;--panel:#111A2E;--line:#22304D;--text:#E6ECF5;--muted:#9FB0C8;--accent:#00A8E8;--accent-ink:#04121C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}a:hover{color:#5CCBF5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.01em}
+.brand span b{color:var(--accent);font-weight:800}
+.mark{width:40px;height:40px;flex:none}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:15px;padding:10px 0}
+nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}.btn-primary:hover{background:#33BBEE;color:var(--accent-ink)}
+.btn-ghost{border:1px solid var(--line);color:var(--text)}.btn-ghost:hover{border-color:var(--accent);color:var(--text)}
+.hero{padding:80px 0 64px;text-align:center}
+.hero .mark{width:112px;height:112px;margin:0 auto 24px;display:block}
+.hero h1{font-size:clamp(36px,6vw,60px);line-height:1.08;letter-spacing:-.03em;margin:0 0 18px}
+.hero h1 b{color:var(--accent)}
+.hero p.lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:640px;margin:0 auto 32px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.5vw,34px);letter-spacing:-.02em;margin:0 0 12px}
+.sub{color:var(--muted);margin:0 0 32px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card h3{margin:12px 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.icon{width:40px;height:40px;border-radius:10px;background:#0E2A3D;display:flex;align-items:center;justify-content:center}
+.icon svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:620px;font-size:15px}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--panel);font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+thead th.prem{color:#F5C451}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td{color:var(--muted)}td.yes{color:var(--text)}
+.price{display:flex;align-items:baseline;gap:8px;margin:24px 0 8px}
+.price strong{font-size:40px;letter-spacing:-.02em}
+.note{color:var(--muted);font-size:14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;padding:18px 0;min-height:44px}
+details p{margin:0 0 18px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+.legal{max-width:760px;margin:0 auto;padding:56px 24px 72px}
+.legal h1{font-size:clamp(32px,5vw,44px);letter-spacing:-.02em;margin:0 0 8px}
+.legal .meta{color:var(--muted);margin:0 0 32px}
+.legal h2{font-size:22px;margin:40px 0 10px}
+.legal p,.legal li{color:#C9D3E3}
+.legal ul{padding-left:22px}
+.legal li{margin-bottom:6px}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:24px 0}
+.callout p{margin:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 512 512" aria-hidden="true" class="mark"><rect width="512" height="512" rx="112" fill="#0B1220"/><path d="M256 84 L396 136 V252 C396 338 336 398 256 428 C176 398 116 338 116 252 V136 Z" fill="#12203A" stroke="#00A8E8" stroke-width="24" stroke-linejoin="round"/><path d="M158 258 Q256 166 354 258 Q256 350 158 258 Z" fill="none" stroke="#fff" stroke-width="20" stroke-linejoin="round"/><circle cx="256" cy="258" r="46" fill="#00A8E8"/><circle cx="256" cy="258" r="18" fill="#0B1220"/><circle cx="272" cy="242" r="7" fill="#fff"/></svg><span>Cyber<b>Sentry</b></span></a>
+<nav aria-label="Main"><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a href="https://discord.com/oauth2/authorize?client_id=1580669550272192605&amp;permissions=1099780156466&amp;scope=bot+applications.commands">Add to Discord</a></nav>
+</div></header>
+<main>
+
+<div class="hero"><div class="wrap">
+<svg viewBox="0 0 512 512" aria-hidden="true" class="mark"><rect width="512" height="512" rx="112" fill="#0B1220"/><path d="M256 84 L396 136 V252 C396 338 336 398 256 428 C176 398 116 338 116 252 V136 Z" fill="#12203A" stroke="#00A8E8" stroke-width="24" stroke-linejoin="round"/><path d="M158 258 Q256 166 354 258 Q256 350 158 258 Z" fill="none" stroke="#fff" stroke-width="20" stroke-linejoin="round"/><circle cx="256" cy="258" r="46" fill="#00A8E8"/><circle cx="256" cy="258" r="18" fill="#0B1220"/><circle cx="272" cy="242" r="7" fill="#fff"/></svg>
+<h1>Keep scammers <b>out</b> of your Discord.</h1>
+<p class="lead">CyberSentry blocks scam links, phishing, malware and raids automatically, and teaches your members to spot scams themselves.</p>
+<div class="cta"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1580669550272192605&amp;permissions=1099780156466&amp;scope=bot+applications.commands">Add to Discord: it&rsquo;s free</a><a class="btn btn-ghost" href="#features">See what it does</a></div>
+</div></div>
+<section id="features"><div class="wrap">
+<h2>Protection that runs on its own</h2>
+<p class="sub">Add it, pick a log channel, and it starts working. No setup marathon.</p>
+<div class="grid"><div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/><path d="M4 4l16 16"/></svg></div><h3>Scam link blocking</h3><p>Stops links to 430,000+ known scam and phishing sites, plus fake look-alikes like dlscord and steamcornmunity.</p></div><div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M12 14h.01"/></svg></div><h3>Scam message detection</h3><p>Catches free Nitro bait, fake Steam gifts, “I accidentally reported you” and crypto scams.</p></div><div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l6-6"/><path d="M9 9l6 6"/></svg></div><h3>Malware file blocking</h3><p>Removes files that can install programs, including disguised ones like invoice.pdf.exe.</p></div><div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Raid defense</h3><p>Spots join floods and mass-ping spam. One command locks the server; Premium does it automatically.</p></div><div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Security audit</h3><p>Scores your server’s settings and tells you exactly what to fix, in plain English.</p></div><div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div><h3>Member safety tools</h3><p>Check a link before clicking, check a message for scams, and test whether a password has leaked.</p></div><div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div><h3>Threat news</h3><p>Daily digest of vulnerabilities attackers are using right now, from CISA.</p></div><div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div><h3>Security training</h3><p>Quizzes, tips and a leaderboard that make staying safe a game your members play.</p></div></div>
+</div></section>
+<section id="pricing"><div class="wrap">
+<h2>Free vs Premium</h2>
+<p class="sub">Free covers the essentials for every server. Premium adds automation and deeper checks for communities that want more.</p>
+<div class="tablebox"><table>
+<thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col" class="prem">Premium</th></tr></thead>
+<tbody><tr><td>Scam &amp; phishing links</td><td class="yes">Blocks 430,000+ known scam sites and look-alikes</td><td class="yes">+ Malware link intelligence (abuse.ch)</td></tr><tr><td>Scam messages</td><td class="yes">Nitro, Steam, crypto and fake-report scams</td><td class="yes">—</td></tr><tr><td>Dangerous files</td><td class="yes">Blocks executables and disguised files</td><td class="yes">+ Known-malware fingerprint check</td></tr><tr><td>Raids</td><td class="yes">Join-flood alerts, /lockdown, mass-ping removal</td><td class="yes">Automatic lockdown and raider timeouts</td></tr><tr><td>New members</td><td class="yes">—</td><td class="yes">New-account gate and Verify button</td></tr><tr><td>Security audit</td><td class="yes">Score + top 3 fixes</td><td class="yes">Full audit, every fix</td></tr><tr><td>Member tools</td><td class="yes">Link check, scam check, password leak check, CVE lookup</td><td class="yes">+ Email breach lookup, file check</td></tr><tr><td>Threat news</td><td class="yes">Daily digest</td><td class="yes">Hourly alerts filtered to your vendors</td></tr><tr><td>Training</td><td class="yes">Tips, quizzes, leaderboard</td><td class="yes">+ Spot-the-Scam drills, daily auto-tips</td></tr><tr><td>Incident history</td><td class="yes">Last 5</td><td class="yes">Last 25</td></tr></tbody></table></div>
+<div class="price"><strong>$4.99</strong><span class="note">per server, per month. Billed through Discord. Cancel anytime.</span></div>
+</div></section>
+<section id="faq"><div class="wrap">
+<h2>Questions</h2>
+<div style="max-width:760px"><details><summary>Is it really free?</summary><p>Yes. All core protection is free forever: scam links, scam messages, dangerous files, raid alerts and member tools. Premium adds automation and deeper checks.</p></details><details><summary>Does CyberSentry read our messages?</summary><p>It checks each message for scam links, scam wording and risky files the moment it’s posted. Messages aren’t saved. Only details of something it removes are logged, so your moderators can review it. See the <a href="privacy.html">Privacy Policy</a>.</p></details><details><summary>Will it catch every scam?</summary><p>No tool can promise that, and we don’t. CyberSentry blocks a huge share of common scams and gets updated lists every hour, but members should still be careful.</p></details><details><summary>How do I pay for Premium?</summary><p>Inside Discord. Open the bot’s profile or run /premium and press Upgrade. Discord handles billing, renewals and cancellations.</p></details><details><summary>What permissions does it need?</summary><p>Manage Messages (remove scams), Moderate Members (timeouts), Kick Members (new-account gate), Manage Channels (lockdown), Manage Roles (verification) and Manage Server (raid auto-defense).</p></details><details><summary>Who are server managers, and are they filtered?</summary><p>Anyone with the Manage Server permission is trusted and not filtered. Everyone else is.</p></details></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<span>© 2026 CyberSentry. Not affiliated with or endorsed by Discord Inc.</span>
+<span><a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a> · <a href="mailto:tuckerpeaklabs@gmail.com">Contact</a></span>
+</div></footer>
+</body>
+</html>
