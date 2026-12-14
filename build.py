@@ -35,6 +35,7 @@ section{padding:56px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(26px,3.5vw,34px);letter-spacing:-.02em;margin:0 0 12px}
 .sub{color:var(--muted);margin:0 0 32px;max-width:640px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.grid3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
 .card h3{margin:12px 0 6px;font-size:18px}
 .card p{margin:0;color:var(--muted);font-size:15px}
@@ -66,7 +67,7 @@ footer a{color:var(--muted)}
 .legal li{margin-bottom:6px}
 .updates section.release{padding:28px 0;border-top:1px solid var(--line)}
 .updates section.release h2{margin:0 0 4px}
-.updates code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px}
+code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px}
 .updates .grid .card h3{margin-top:0}
 .callout{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:24px 0}
 .callout p{margin:0}
@@ -119,24 +120,32 @@ def page(title, desc, body, head=''):
 '''
 
 def icon(d): return f'<div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg></div>'
-FEATURES = [
- ('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/><path d="M4 4l16 16"/>',"Scam link blocking","Stops links to 430,000+ known scam and phishing sites, plus fake look-alikes like dlscord and steamcornmunity."),
- ('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M12 14h.01"/>',"Scam message detection","Catches free Nitro bait, fake Steam gifts, “I accidentally reported you” and crypto scams."),
- ('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l6-6"/><path d="M9 9l6 6"/>',"Malware file blocking","Removes files that can install programs, including disguised ones like invoice.pdf.exe."),
- ('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',"Raid defense","Spots join floods and mass-ping spam. One command locks the server; Premium does it automatically."),
- ('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/>',"Anti-nuke protection","Stops a hacked admin or rogue bot from wiping your server: mass channel and role deletes, mass bans, webhook spam and dangerous permission changes. Premium strips the attacker’s roles and rebuilds what was deleted."),
- ('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',"Security audit","Scores your server’s settings and tells you exactly what to fix, in plain English."),
- ('<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>',"Member safety tools","Check a link before clicking, check a message for scams, and test whether a password has leaked."),
- ('<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',"Threat news","Daily digest of vulnerabilities attackers are using right now, from CISA."),
- ('<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',"Security training","Quizzes, tips and a leaderboard that make staying safe a game your members play."),
+SHIELD = '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
+MEMBER_FEATURES = [
+ ('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/><path d="M4 4l16 16"/>',"Scams stopped before anyone clicks","Links to 430,000+ known scam and phishing sites, and fake look-alikes like dlscord and steamcornmunity, are removed the moment they’re posted."),
+ ('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M12 14h.01"/>',"Scam message detection","Catches free Nitro bait, fake Steam gifts, “I accidentally reported you” and crypto scams aimed at your members."),
+ ('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><path d="M12 15v3"/>',"Hacked accounts quarantined, not banned","When a member’s account gets hacked and starts causing damage, CyberSentry isolates it instead of banning the real person. Their roles are saved, so one click lets them back in once they’ve secured it."),
+ ('<path d="M4 4h16v12H5.17L4 17.17z"/><path d="M4 4l16 12"/>',"DM raid shield","The one-click panic lockdown also pauses DMs between members and new invites, so raiders can’t flood your members’ inboxes."),
+ ('<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>',"Member safety tools","Members can check a link before clicking, check a message for scams, and test whether a password has leaked."),
+ ('<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',"Security training","Quizzes, tips and a leaderboard that make spotting scams a game your members play."),
 ]
-features = "".join(f'<div class="card">{icon(d)}<h3>{t}</h3><p>{p}</p></div>' for d,t,p in FEATURES)
+SERVER_FEATURES = [
+ (SHIELD + '<path d="M12 8v4"/><path d="M12 16h.01"/>',"Anti-nuke protection","Stops a hacked admin or rogue bot from wiping your server: mass channel and role deletes, mass bans, webhook spam and dangerous permission changes."),
+ ('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',"Undo only what changed","Daily snapshots of your roles, channels and permissions. After an attack, CyberSentry shows exactly what was changed or deleted and puts back only that, leaving everything else alone."),
+ ('<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',"One-click panic lockdown","A big red button for your staff. One click pauses chat in every channel, new invites and member DMs. Unlock puts everything back exactly as it was."),
+ ('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',"Raid defense","Spots join floods and mass-ping spam. Premium locks down and times out raiders automatically."),
+ ('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l6-6"/><path d="M9 9l6 6"/>',"Malware file blocking","Removes files that can install programs, including disguised ones like invoice.pdf.exe."),
+ (SHIELD + '<path d="M9 12l2 2 4-4"/>',"Security audit","Scores your server’s settings and tells you exactly what to fix, in plain English. Plus a daily threat news digest from CISA."),
+]
+def cards(items): return "".join(f'<div class="card">{icon(d)}<h3>{t}</h3><p>{p}</p></div>' for d,t,p in items)
+member_features, server_features = cards(MEMBER_FEATURES), cards(SERVER_FEATURES)
 ROWS = [
  ("Scam &amp; phishing links","Blocks 430,000+ known scam sites and look-alikes","+ Malware link intelligence (abuse.ch)"),
  ("Scam messages","Nitro, Steam, crypto and fake-report scams","—"),
+ ("Hacked accounts","<code>/quarantine</code> with one-click Release, Kick or Ban","Attackers quarantined automatically"),
  ("Dangerous files","Blocks executables and disguised files","+ Known-malware fingerprint check"),
- ("Raids","Join-flood alerts, /lockdown, mass-ping removal","Automatic lockdown and raider timeouts"),
- ("Anti-nuke","Alerts on mass deletes, mass bans, webhook spam and dangerous permission changes","Stops the attacker automatically, plus daily backups to rebuild deleted channels and roles"),
+ ("Raids","Join-flood alerts, one-click panic lockdown (pauses chat, invites and member DMs)","Automatic lockdown and raider timeouts"),
+ ("Anti-nuke","Alerts on mass deletes, mass bans, webhook spam and dangerous permission changes","Stops the attacker automatically, plus daily snapshots that undo only what changed"),
  ("New members","—","New-account gate and Verify button"),
  ("Security audit","Score + top 3 fixes","Full audit, every fix"),
  ("Member tools","Link check, scam check, password leak check, CVE lookup","+ Email breach lookup, file check"),
@@ -150,8 +159,10 @@ FAQ = [
  ("Does CyberSentry read our messages?","It checks each message for scam links, scam wording and risky files the moment it’s posted. Messages aren’t saved. Only details of something it removes are logged, so your moderators can review it. See the <a href=\"privacy.html\">Privacy Policy</a>."),
  ("Will it catch every scam?","No tool can promise that, and we don’t. CyberSentry blocks a huge share of common scams and gets updated lists every hour, but members should still be careful."),
  ("How do I pay for Premium?","Inside Discord. Open the bot’s profile or run /premium and press Upgrade. Discord handles billing, renewals and cancellations."),
- ("What is anti-nuke protection?","A “nuke” is when a hacked admin account or a rogue bot deletes your channels and roles or bans your members in seconds. CyberSentry watches your server’s audit log and alerts you and the server owner the moment someone goes over the limit. With Premium it also removes the attacker’s roles or kicks the bot, and <code>/antinuke restore</code> rebuilds deleted channels and roles from a daily backup. Run <code>/antinuke setup</code> to turn it on."),
- ("What permissions does it need?","Manage Messages (remove scams), Moderate Members (timeouts), Kick Members (new-account gate), Manage Channels (lockdown), Manage Roles (verification and anti-nuke), Manage Server (raid auto-defense), and View Audit Log, Ban Members and Manage Webhooks (anti-nuke)."),
+ ("What does “protects your members too” mean?","Most security bots only guard the server: channels, roles and settings. CyberSentry also looks after the people in it. It removes scams before members click, catches scam DMs’ favourite tricks, gives members tools to check links and passwords, and when a member’s account gets hacked it quarantines the account instead of banning the real person, so they can get back in once it’s secure."),
+ ("What is anti-nuke protection?","A “nuke” is when a hacked admin account or a rogue bot deletes your channels and roles or bans your members in seconds. CyberSentry watches your server’s audit log and alerts you and the server owner the moment someone goes over the limit. With Premium it also quarantines the attacker (or kicks a rogue bot), and <code>/antinuke restore</code> shows exactly what was changed or deleted since the last good snapshot and puts back only that. Run <code>/antinuke setup</code> to turn it on."),
+ ("What is the panic button?","Run <code>/panic</code> in a staff channel to post a one-click Emergency Lockdown button. It pauses chat in every channel, new invites and DMs between members. Nothing is deleted, and Unlock puts every channel back exactly as it was."),
+ ("What permissions does it need?","Manage Messages (remove scams), Moderate Members (timeouts), Kick Members (new-account gate), Manage Channels (lockdown), Manage Roles (verification and anti-nuke), Manage Server (raid auto-defense and pausing invites and DMs during a lockdown), and View Audit Log, Ban Members and Manage Webhooks (anti-nuke)."),
  ("Who are server managers, and are they filtered?","Anyone with the Manage Server permission is trusted and not filtered. Everyone else is."),
 ]
 faq = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in FAQ)
@@ -164,19 +175,24 @@ from html import escape
 wall = ('<ul class="wall">' + "".join(f"<li>{escape(n)}</li>" for n in SUPPORTERS) + "</ul>") if SUPPORTERS \
     else '<p class="wall-empty">No names here yet. Be the first on the wall!</p>'
 
-INDEX_HEAD = '<link rel="canonical" href="https://tuckerpeaklabs.github.io/cybersentry-site/">\n<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CyberSentry", "applicationCategory": "SecurityApplication", "operatingSystem": "Discord", "url": "https://tuckerpeaklabs.github.io/cybersentry-site/", "description": "Free Discord security bot with anti-nuke, anti-raid and anti-scam protection. Stops hacked admins and rogue bots from wiping your server and blocks phishing links.", "featureList": ["Anti-nuke protection", "Anti-raid protection", "Scam and phishing link blocking", "Malware file blocking", "Security audit"], "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free"}, {"@type": "Offer", "price": "4.99", "priceCurrency": "USD", "name": "Premium (per server, per month)"}], "publisher": {"@type": "Organization", "name": "Tucker Peak Labs"}}</script>'
-index = page("CyberSentry: free anti-nuke, anti-raid & anti-scam bot for Discord",
- "Free Discord security bot with anti-nuke, anti-raid and anti-scam protection. Stops hacked admins and rogue bots from wiping your server and blocks phishing links.", f'''
+INDEX_HEAD = '<link rel="canonical" href="https://tuckerpeaklabs.github.io/cybersentry-site/">\n<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CyberSentry", "applicationCategory": "SecurityApplication", "operatingSystem": "Discord", "url": "https://tuckerpeaklabs.github.io/cybersentry-site/", "description": "Free Discord security bot that protects your server and your members: anti-nuke, anti-raid and anti-scam protection, hacked-account quarantine and one-click panic lockdown.", "featureList": ["Anti-nuke protection", "Snapshot restore of only what changed", "Hacked-account quarantine", "One-click panic lockdown", "Anti-raid protection", "Scam and phishing link blocking", "Malware file blocking", "Security audit"], "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free"}, {"@type": "Offer", "price": "4.99", "priceCurrency": "USD", "name": "Premium (per server, per month)"}], "publisher": {"@type": "Organization", "name": "Tucker Peak Labs"}}</script>'
+index = page("CyberSentry: the Discord security bot that protects your members too",
+ "Free Discord security bot that protects your server and your members: anti-nuke, anti-raid and anti-scam protection, hacked-account quarantine and one-click panic lockdown.", f'''
 <div class="hero"><div class="wrap">
 {LOGO}
-<h1>Keep scammers <b>out</b> of your Discord.</h1>
-<p class="lead">CyberSentry blocks scam links, phishing, malware, raids and nukes automatically, and teaches your members to spot scams themselves.</p>
+<h1>The security bot that protects your <b>members</b> too.</h1>
+<p class="lead">Most security bots guard your server. CyberSentry also looks after the people in it: it stops scams before anyone clicks, quarantines hacked accounts instead of banning the real person, and shields members from DM raids. Plus anti-nuke, anti-raid and malware blocking, free.</p>
 <div class="cta"><a class="btn btn-primary" href="{INVITE}">Add to Discord: it&rsquo;s free</a><a class="btn btn-ghost" href="{COMMUNITY}">Join the community</a></div>
 </div></div>
 <section id="features"><div class="wrap">
-<h2>Protection that runs on its own</h2>
-<p class="sub">Add it, pick a log channel, and it starts working. No setup marathon.</p>
-<div class="grid">{features}</div>
+<h2>Protects your members</h2>
+<p class="sub">The people in your server are who scammers are really after. CyberSentry watches out for them.</p>
+<div class="grid grid3">{member_features}</div>
+</div></section>
+<section id="server"><div class="wrap">
+<h2>Protects your server</h2>
+<p class="sub">Stops attacks fast, and when something does go wrong, puts back exactly what changed.</p>
+<div class="grid grid3">{server_features}</div>
 </div></section>
 <section id="pricing"><div class="wrap">
 <h2>Free vs Premium</h2>
@@ -344,9 +360,11 @@ privacy = page("Privacy Policy | CyberSentry","CyberSentry Privacy Policy", f'''
 # ---------------------------------------------------------------- updates page
 # Newest first. Add a release here on release day, then rebuild and upload updates.html.
 RELEASES = [
-    ("1.3", "December 13, 2026", "Anti-nuke protection", [
+    ("1.3", "December 13, 2026", "Anti-nuke, quarantine and panic lockdown", [
         ("Anti-nuke (free)", "Watches for a rogue admin or hacked account wrecking a server: mass channel or role deletes, mass bans and kicks, webhook spam, dangerous permission changes, and bots added with Administrator. Alerts your log channel and DMs the server owner."),
-        ("Anti-nuke auto-response (Premium)", "Stops the attacker by removing their roles, undoes permission changes, deletes spam webhooks, can lock the server down, and keeps daily snapshots so channels and roles can be restored."),
+        ("Quarantine instead of instant bans", "A hacked or rogue account is isolated, not banned: its roles are saved and removed, it can’t see or post in channels, and your staff decide with one click: Release (everything back), Kick or Ban. Premium does it automatically when anti-nuke triggers; <code>/quarantine</code> and <code>/release</code> work on every server."),
+        ("Undo only what changed (Premium)", "Daily snapshots of roles, channels and permissions. <code>/antinuke restore</code> shows exactly what was deleted or changed, then rebuilds and reverts only that. The last good snapshot is kept safe for 24 hours after an attack."),
+        ("One-click panic lockdown", "Run <code>/panic</code> to post an Emergency Lockdown button for your staff. One click pauses chat everywhere, new invites and DMs between members; Unlock puts it all back."),
         ("Trusted list", "Mark co-owners and bots you trust with <code>/antinuke trust</code> so they never trigger alerts."),
         ("Update notes", "Choose where CyberSentry posts its release notes with <code>/setup updates</code>, or turn them off."),
         ("Security audit", "<code>/securityaudit</code> now checks anti-nuke and the permissions it needs."),
@@ -382,7 +400,7 @@ _body = (
     f'<p style="margin-top:32px"><a class="btn btn-primary" href="{INVITE}">Add CyberSentry to Discord</a></p>'
     '</article>'
 )
-updates = page("CyberSentry updates and changelog: anti-nuke, anti-raid & anti-scam Discord bot",
+updates = page("CyberSentry updates and changelog: the Discord security bot that protects your members too",
                "What's new in CyberSentry, the free Discord security bot: release notes for anti-nuke, "
                "scam protection and safety features, plus what's coming next.", _body)
 open("updates.html", "w").write(updates)
