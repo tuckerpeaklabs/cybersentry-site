@@ -5,7 +5,7 @@ KOFI = "https://ko-fi.com/cybersentry"
 COMMUNITY = "https://discord.gg/dWDdjffy63"
 # Add each supporter's name here (as they want it shown), then rebuild and upload index.html.
 SUPPORTERS: list[str] = []
-UPDATED = "December 5, 2026"
+UPDATED = "December 13, 2026"
 
 CSS = """
 :root{--bg:#0B1220;--panel:#111A2E;--line:#22304D;--text:#E6ECF5;--muted:#9FB0C8;--accent:#00A8E8;--accent-ink:#04121C}
@@ -285,6 +285,7 @@ privacy = page("Privacy Policy | CyberSentry","CyberSentry Privacy Policy", f'''
 <li><strong>Security incident logs:</strong> when the Bot removes or flags something, it saves the server ID, the user ID of the person who posted it, the type of incident, the time, and a short description (for example, the channel, the blocked link or file name, and why it was flagged). Logs are kept for <strong>90 days</strong>, then deleted automatically.</li>
 <li><strong>Quiz points:</strong> your user ID, server ID and points, for the leaderboard.</li>
 <li><strong>Lockdown records:</strong> which channels were locked, so /unlock can restore them.</li>
+<li><strong>Feedback (/feedback):</strong> what you write, your Discord username and user ID, and the server&rsquo;s name and ID are posted to a private staff channel in our Discord community server so we can read it and reply. The Bot&rsquo;s database doesn&rsquo;t store it. To have a message removed, email us.</li>
 <li><strong>Anti-nuke data:</strong> a list of people and bots a server trusts and, for Premium servers, a snapshot of the server&rsquo;s channel and role layout (names, settings and permissions, including user IDs in channel permissions) so deleted channels and roles can be rebuilt. No messages are included.</li>
 </ul>
 
