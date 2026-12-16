@@ -126,6 +126,8 @@ MEMBER_FEATURES = [
  ('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M12 14h.01"/>',"Scam message detection","Catches free Nitro bait, fake Steam gifts, “I accidentally reported you” and crypto scams aimed at your members."),
  ('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><path d="M12 15v3"/>',"Hacked accounts quarantined, not banned","When a member’s account gets hacked and starts causing damage, CyberSentry isolates it instead of banning the real person. Their roles are saved, so one click lets them back in once they’ve secured it."),
  ('<path d="M4 4h16v12H5.17L4 17.17z"/><path d="M4 4l16 12"/>',"DM raid shield","The one-click panic lockdown also pauses DMs between members and new invites, so raiders can’t flood your members’ inboxes."),
+ ('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h3"/><path d="M8 14h8"/><path d="M15 8l2 2-2 2"/>',"Age-gated 18+ channels","<code>/agegate</code> finds adult channels that anyone can open and age-restricts them, so Discord’s own age check keeps them away from teens. No IDs collected."),
+ ('<path d="M4 21V4a1 1 0 0 1 1-1h11l-2 4 2 4H5"/>',"Report Helper","When something serious happens, <code>/report-concern</code> privately walks a member through reporting it to Discord, the FBI, NCMEC or police, with a summary ready to send."),
  ('<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>',"Member safety tools","Members can check a link before clicking, check a message for scams, and test whether a password has leaked."),
  ('<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',"Security training","Quizzes, tips and a leaderboard that make spotting scams a game your members play."),
 ]
@@ -360,6 +362,12 @@ privacy = page("Privacy Policy | CyberSentry","CyberSentry Privacy Policy", f'''
 # ---------------------------------------------------------------- updates page
 # Newest first. Add a release here on release day, then rebuild and upload updates.html.
 RELEASES = [
+    ("1.4", "December 16, 2026", "Family Safety", [
+        ("Age gate (free)", "<code>/agegate scan</code> finds channels that look 18+ but aren&rsquo;t age-restricted. <code>/agegate setup</code> marks the ones you pick (or all of them with one button), so Discord&rsquo;s own age check keeps them away from accounts it hasn&rsquo;t confirmed as adults. CyberSentry never collects IDs."),
+        ("Underage report (free)", "<code>/report underage</code> lets members privately flag someone who may be under Discord&rsquo;s minimum age. Only your moderators see it."),
+        ("Report Helper (free)", "<code>/report-concern</code> walks anyone through reporting grooming, threats, sextortion or exploitation, then gives them a private summary and the right places to send it: Discord, the FBI, NCMEC&rsquo;s CyberTipline or local police."),
+        ("Feedback", "<code>/feedback</code> sends ideas and bug reports straight to the CyberSentry team from any server."),
+    ]),
     ("1.3", "December 13, 2026", "Anti-nuke, quarantine and panic lockdown", [
         ("Anti-nuke (free)", "Watches for a rogue admin or hacked account wrecking a server: mass channel or role deletes, mass bans and kicks, webhook spam, dangerous permission changes, and bots added with Administrator. Alerts your log channel and DMs the server owner."),
         ("Quarantine instead of instant bans", "A hacked or rogue account is isolated, not banned: its roles are saved and removed, it can’t see or post in channels, and your staff decide with one click: Release (everything back), Kick or Ban. Premium does it automatically when anti-nuke triggers; <code>/quarantine</code> and <code>/release</code> work on every server."),
@@ -373,8 +381,8 @@ RELEASES = [
 ]
 EARLIER = ("Before 1.3", "Scam and phishing link blocking (430,000+ known scam sites plus look-alike detection), scam message detection, dangerous file blocking, mass-ping and raid protection, <code>/lockdown</code>, the security audit, threat news, and security tools like <code>/scanurl</code> and <code>/password</code>.")
 COMING = [
-    ("Family Safety", "Age-gate tools that help servers keep 18+ channels away from accounts Discord hasn&rsquo;t confirmed as adults, and a private Report Helper that shows members exactly where to report serious problems. Coming very soon."),
-    ("Teen Shield", "Extra protection for teen-focused communities. Planned for early 2027."),
+    ("Teen Shield", "Extra protection for teen-focused communities, plus Game Scam Shield to block free Robux, V-Bucks and fake mod scams. Planned for early 2027."),
+    ("Spam control", "Message flood protection, invite-link blocking and a custom word filter. Planned."),
     ("Web dashboard", "Manage CyberSentry settings from your browser. Planned."),
 ]
 
