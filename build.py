@@ -137,6 +137,7 @@ SERVER_FEATURES = [
  ('<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',"One-click panic lockdown","A big red button for your staff. One click pauses chat in every channel, new invites and member DMs. Unlock puts everything back exactly as it was."),
  ('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',"Raid defense","Spots join floods and mass-ping spam. Premium locks down and times out raiders automatically."),
  ('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l6-6"/><path d="M9 9l6 6"/>',"Malware file blocking","Removes files that can install programs, including disguised ones like invoice.pdf.exe."),
+ ('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',"Invite link filter","Stops server ads: Discord invite links to other servers are removed and logged, and repeat posters get a short timeout. Allow promo channels, trusted roles and partner servers with <code>/invitefilter allow</code>."),
  (SHIELD + '<path d="M9 12l2 2 4-4"/>',"Security audit","Scores your server’s settings and tells you exactly what to fix, in plain English. Plus a daily threat news digest from CISA."),
 ]
 def cards(items): return "".join(f'<div class="card">{icon(d)}<h3>{t}</h3><p>{p}</p></div>' for d,t,p in items)
@@ -362,6 +363,11 @@ privacy = page("Privacy Policy | CyberSentry","CyberSentry Privacy Policy", f'''
 # ---------------------------------------------------------------- updates page
 # Newest first. Add a release here on release day, then rebuild and upload updates.html.
 RELEASES = [
+    ("1.4.1", "December 25, 2026", "Invite link filter", [
+        ("Invite link filter (free)", "Turn it on with <code>/invitefilter on</code> to stop server ads. Discord invite links to other servers are removed and logged, and anyone who keeps posting them gets a 10-minute timeout. Staff, invites to your own server and anything you allow are never blocked."),
+        ("Allow lists", "<code>/invitefilter allow channel</code> for promo channels, <code>/invitefilter allow role</code> for trusted members, and <code>/invitefilter allow server</code> for partner servers. <code>/invitefilter status</code> shows your settings."),
+        ("Fixed", "The scam link list is back to full strength (430,000+ known scam sites) after one of its sources moved."),
+    ]),
     ("1.4", "December 16, 2026", "Family Safety", [
         ("Age gate (free)", "<code>/agegate scan</code> finds channels that look 18+ but aren&rsquo;t age-restricted. <code>/agegate setup</code> marks the ones you pick (or all of them with one button), so Discord&rsquo;s own age check keeps them away from accounts it hasn&rsquo;t confirmed as adults. CyberSentry never collects IDs."),
         ("Underage report (free)", "<code>/report underage</code> lets members privately flag someone who may be under Discord&rsquo;s minimum age. Only your moderators see it."),
@@ -382,7 +388,7 @@ RELEASES = [
 EARLIER = ("Before 1.3", "Scam and phishing link blocking (430,000+ known scam sites plus look-alike detection), scam message detection, dangerous file blocking, mass-ping and raid protection, <code>/lockdown</code>, the security audit, threat news, and security tools like <code>/scanurl</code> and <code>/password</code>.")
 COMING = [
     ("Teen Shield", "Extra protection for teen-focused communities, plus Game Scam Shield to block free Robux, V-Bucks and fake mod scams. Planned for early 2027."),
-    ("Spam control", "Message flood protection, invite-link blocking and a custom word filter. Planned."),
+    ("Spam control", "Message flood protection and a custom word filter. Planned."),
     ("Web dashboard", "Manage CyberSentry settings from your browser. Planned."),
 ]
 
