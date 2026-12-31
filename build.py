@@ -53,6 +53,8 @@ td{color:var(--muted)}td.yes{color:var(--text)}
 .price{display:flex;align-items:baseline;gap:8px;margin:24px 0 8px}
 .price strong{font-size:40px;letter-spacing:-.02em}
 .note{color:var(--muted);font-size:14px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#0E2A3D;border:1px solid #1F4E6B;color:var(--text);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin:0 0 18px}
+.badge svg{width:16px;height:16px;stroke:var(--accent);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 20px;margin-bottom:12px}
 summary{cursor:pointer;font-weight:600;padding:18px 0;min-height:44px}
 details p{margin:0 0 18px;color:var(--muted)}
@@ -136,6 +138,7 @@ SERVER_FEATURES = [
  (SHIELD + '<path d="M12 8v4"/><path d="M12 16h.01"/>',"Anti-nuke protection","Stops a hacked admin or rogue bot from wiping your server: mass channel and role deletes, mass bans, webhook spam and dangerous permission changes."),
  ('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',"Undo only what changed","Daily snapshots of your roles, channels and permissions. After an attack, CyberSentry shows exactly what was changed or deleted and puts back only that, leaving everything else alone."),
  ('<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',"One-click panic lockdown","A big red button for your staff. One click pauses chat in every channel, new invites and member DMs. Unlock puts everything back exactly as it was."),
+ (SHIELD + '<path d="M8 12h8"/>',"Server Shield: takedown protection","Keeps someone else&rsquo;s upload from getting your server deleted. <code>/servershield medialock on</code> makes new accounts earn file uploads, <code>/servershield audit</code> checks your 18+ labels, and <b>Remove illegal content</b> deletes, bans and logs only IDs and times."),
  ('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',"Raid defense","Spots join floods and mass-ping spam. Premium locks down and times out raiders automatically."),
  ('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l6-6"/><path d="M9 9l6 6"/>',"Malware file blocking","Removes files that can install programs, including disguised ones like invoice.pdf.exe."),
  ('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',"Invite link filter","Stops server ads: Discord invite links to other servers are removed and logged, and repeat posters get a short timeout. Allow promo channels, trusted roles and partner servers with <code>/invitefilter allow</code>."),
@@ -146,6 +149,7 @@ member_features, server_features = cards(MEMBER_FEATURES), cards(SERVER_FEATURES
 ROWS = [
  ("Scam &amp; phishing links","Blocks 430,000+ known scam sites and look-alikes","+ Malware link intelligence (abuse.ch)"),
  ("Scam messages","Nitro, Steam, crypto and fake-report scams","—"),
+ ("Takedown protection (Server Shield)","New-account media lock, 18+ label audit, illegal content removal","—"),
  ("Hacked accounts","<code>/quarantine</code> with one-click Release, Kick or Ban","Attackers quarantined automatically"),
  ("Dangerous files","Blocks executables and disguised files","+ Known-malware fingerprint check"),
  ("Raids","Join-flood alerts, one-click panic lockdown (pauses chat, invites and member DMs)","Automatic lockdown and raider timeouts"),
@@ -159,6 +163,7 @@ ROWS = [
 ]
 rows = "".join(f'<tr><td>{a}</td><td class="yes">{b}</td><td class="yes">{c}</td></tr>' for a,b,c in ROWS)
 FAQ = [
+ ("Is CyberSentry verified by Discord?","Yes. CyberSentry is a verified Discord app, owned by Tucker Peak Labs. Verification means Discord has confirmed the developer&rsquo;s identity and the app meets its Developer Policy."),
  ("Is it really free?","Yes. All core protection is free forever: scam links, scam messages, dangerous files, raid alerts, anti-nuke alerts and member tools. Premium adds automation and deeper checks."),
  ("Does CyberSentry read our messages?","It checks each message for scam links, scam wording and risky files the moment it’s posted. Messages aren’t saved. Only details of something it removes are logged, so your moderators can review it. See the <a href=\"privacy.html\">Privacy Policy</a>."),
  ("Will it catch every scam?","No tool can promise that, and we don’t. CyberSentry blocks a huge share of common scams and gets updated lists every hour, but members should still be careful."),
@@ -179,11 +184,12 @@ from html import escape
 wall = ('<ul class="wall">' + "".join(f"<li>{escape(n)}</li>" for n in SUPPORTERS) + "</ul>") if SUPPORTERS \
     else '<p class="wall-empty">No names here yet. Be the first on the wall!</p>'
 
-INDEX_HEAD = '<link rel="canonical" href="https://tuckerpeaklabs.github.io/cybersentry-site/">\n<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CyberSentry", "applicationCategory": "SecurityApplication", "operatingSystem": "Discord", "url": "https://tuckerpeaklabs.github.io/cybersentry-site/", "description": "Free Discord security bot that protects your server and your members: anti-nuke, anti-raid and anti-scam protection, hacked-account quarantine and one-click panic lockdown.", "featureList": ["Anti-nuke protection", "Snapshot restore of only what changed", "Hacked-account quarantine", "One-click panic lockdown", "Anti-raid protection", "Scam and phishing link blocking", "Malware file blocking", "Security audit"], "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free"}, {"@type": "Offer", "price": "4.99", "priceCurrency": "USD", "name": "Premium (per server, per month)"}], "publisher": {"@type": "Organization", "name": "Tucker Peak Labs"}}</script>'
+INDEX_HEAD = '<link rel="canonical" href="https://tuckerpeaklabs.github.io/cybersentry-site/">\n<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CyberSentry", "applicationCategory": "SecurityApplication", "operatingSystem": "Discord", "url": "https://tuckerpeaklabs.github.io/cybersentry-site/", "description": "Free Discord security bot that protects your server and your members: anti-nuke, anti-raid and anti-scam protection, hacked-account quarantine and one-click panic lockdown.", "featureList": ["Anti-nuke protection", "Snapshot restore of only what changed", "Hacked-account quarantine", "One-click panic lockdown", "Server takedown protection", "Anti-raid protection", "Scam and phishing link blocking", "Malware file blocking", "Security audit"], "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free"}, {"@type": "Offer", "price": "4.99", "priceCurrency": "USD", "name": "Premium (per server, per month)"}], "publisher": {"@type": "Organization", "name": "Tucker Peak Labs"}}</script>'
 index = page("CyberSentry: the Discord security bot that protects your members too",
  "Free Discord security bot that protects your server and your members: anti-nuke, anti-raid and anti-scam protection, hacked-account quarantine and one-click panic lockdown.", f'''
 <div class="hero"><div class="wrap">
 {LOGO}
+<div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Verified Discord app</div>
 <h1>The security bot that protects your <b>members</b> too.</h1>
 <p class="lead">Most security bots guard your server. CyberSentry also looks after the people in it: it stops scams before anyone clicks, quarantines hacked accounts instead of banning the real person, and shields members from DM raids. Plus anti-nuke, anti-raid and malware blocking, free.</p>
 <div class="cta"><a class="btn btn-primary" href="{INVITE}">Add to Discord: it&rsquo;s free</a><a class="btn btn-ghost" href="{COMMUNITY}">Join the community</a></div>
@@ -374,6 +380,13 @@ privacy = page("Privacy Policy | CyberSentry","CyberSentry Privacy Policy", f'''
 # ---------------------------------------------------------------- updates page
 # Newest first. Add a release here on release day, then rebuild and upload updates.html.
 RELEASES = [
+    ("1.5.1", "December 31, 2026", "Server Shield", [
+        ("Verified by Discord", "CyberSentry is now a verified Discord app. Look for the checkmark next to its name."),
+        ("Media lock (free)", "<code>/servershield medialock on</code>: brand-new members can chat and post links, but can&rsquo;t upload files or images until they&rsquo;ve been in the server a few days. They get a Trusted Poster role automatically, and staff get it right away."),
+        ("18+ label audit (free)", "<code>/servershield audit</code> finds channels that look 18+ but aren&rsquo;t age-restricted, 18+ channels your teen role can see, and risky settings. One click fixes most of it."),
+        ("Remove illegal content (free)", "Right-click a message &rarr; Apps &rarr; <b>Remove illegal content</b>. Report it to Discord first, then CyberSentry deletes it, bans the poster and logs only IDs and times for any appeal. Nothing from the message is copied or saved. <code>/servershield playbook</code> has the steps."),
+        ("Changed", "<code>/report underage</code> is now <code>/report age-concern</code>. It works the same way."),
+    ]),
     ("1.4.1", "December 25, 2026", "Invite link filter", [
         ("Invite link filter (free)", "Turn it on with <code>/invitefilter on</code> to stop server ads. Discord invite links to other servers are removed and logged, and anyone who keeps posting them gets a 10-minute timeout. Staff, invites to your own server and anything you allow are never blocked."),
         ("Allow lists", "<code>/invitefilter allow channel</code> for promo channels, <code>/invitefilter allow role</code> for trusted members, and <code>/invitefilter allow server</code> for partner servers. <code>/invitefilter status</code> shows your settings."),
