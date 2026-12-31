@@ -211,10 +211,12 @@ index = page("CyberSentry: the Discord security bot that protects your members t
 <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col" class="prem">Premium</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
 <div class="price"><strong>$4.99</strong><span class="note">per server, per month. Billed through Discord. Cancel anytime.</span></div>
+<div class="cta" style="justify-content:flex-start;align-items:center;margin-top:24px"><a class="btn btn-primary" href="{INVITE}">Add CyberSentry free</a><span class="badge" style="margin:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Verified Discord app &middot; No Administrator permission needed</span></div>
 </div></section>
 <section id="faq"><div class="wrap">
 <h2>Questions</h2>
 <div style="max-width:760px">{faq}</div>
+<div class="callout" style="max-width:760px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><p><strong>Ready?</strong> Setup takes about a minute.</p><a class="btn btn-primary" href="{INVITE}">Add to Discord</a></div>
 </div></section>
 <section id="community"><div class="wrap">
 <h2>Join the CyberSentry Community</h2>
