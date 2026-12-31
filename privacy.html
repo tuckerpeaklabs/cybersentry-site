@@ -100,15 +100,20 @@ code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padd
 
 <article class="legal">
 <h1>Privacy Policy</h1>
-<p class="meta">Last updated: December 13, 2026</p>
+<p class="meta">Last updated: December 31, 2026</p>
 <p>This policy explains what CyberSentry (the &ldquo;Bot&rdquo;), operated by Mitch Bascom, Mississippi, USA (&ldquo;we,&rdquo; &ldquo;us&rdquo;), collects, why, and how you can delete it.</p>
 
-<div class="callout"><p><strong>Short version:</strong> We store server settings, security incident logs (deleted after 90 days) and quiz points. We do not store your messages, passwords, the emails you check, or your files. We never sell data. Removing the Bot deletes that server&rsquo;s data.</p></div>
+<div class="callout"><p><strong>Short version:</strong> We store server settings, security incident logs (deleted after 90 days; Teen Shield records after 30 days) and quiz points. We do not store your messages, passwords, the emails you check, or your files. We never sell data. Removing the Bot deletes that server&rsquo;s data.</p></div>
 
 <h2>1. What we store</h2>
 <ul>
 <li><strong>Server settings:</strong> the server&rsquo;s ID and the options its admins choose, such as log channel, protection switches and keyword filters.</li>
 <li><strong>Security incident logs:</strong> when the Bot removes or flags something, it saves the server ID, the user ID of the person who posted it, the type of incident, the time, and a short description (for example, the channel, the blocked link or file name, and why it was flagged). Logs are kept for <strong>90 days</strong>, then deleted automatically.</li>
+<li><strong>Teen Shield and Safety Scan records:</strong> when Teen Shield flags a possible lure, shared contact info, a sextortion threat, a hit-and-run account, self-harm language or a member asking for help, it saves the server ID, the member&rsquo;s user ID, a link to the message, the reason and the time. <strong>Message text is not saved.</strong> These records are deleted after <strong>30 days</strong>.</li>
+<li><strong>Member reports (&ldquo;Report to mods&rdquo;):</strong> when a member reports a message, a copy of its text (up to 1,000 characters) and the reporter&rsquo;s optional reason are posted in the server&rsquo;s private moderator log channel, so the evidence isn&rsquo;t lost if the message is deleted. Images and files are never copied. That alert is a Discord message controlled by the server&rsquo;s moderators. The Bot&rsquo;s own database saves only the message link, the reporter&rsquo;s user ID and the time (deleted after 30 days). The reported person isn&rsquo;t told who reported them.</li>
+<li><strong>Moderator reports (/report underage):</strong> the moderator&rsquo;s short note and the member&rsquo;s user ID, kept in the incident log for 90 days. CyberSentry never asks for or stores anyone&rsquo;s age, ID or face scan.</li>
+<li><strong>Illegal content removals:</strong> when a moderator uses &ldquo;Remove illegal content,&rdquo; the Bot saves only the message, channel, poster and moderator IDs and the times it was posted and removed, for the server&rsquo;s records and any appeal (90 days). The Bot never opens, copies, saves or forwards the content itself.</li>
+<li><strong>Server Shield settings:</strong> whether the media lock is on, the &ldquo;Trusted Poster&rdquo; role&rsquo;s ID, and the @everyone file and link-preview permissions from before the lock, so they can be restored.</li>
 <li><strong>Quiz points:</strong> your user ID, server ID and points, for the leaderboard.</li>
 <li><strong>Lockdown records:</strong> which channels were locked, so /unlock can restore them.</li>
 <li><strong>Feedback (/feedback):</strong> what you write, your Discord username and user ID, and the server&rsquo;s name and ID are posted to a private staff channel in our Discord community server so we can read it and reply. The Bot&rsquo;s database doesn&rsquo;t store it. To have a message removed, email us.</li>
@@ -122,7 +127,10 @@ code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padd
 <li><strong>Email addresses (/breach):</strong> the email you enter is sent to XposedOrNot to check for breaches. The result is kept in memory for up to 24 hours to avoid repeat lookups, then discarded. It is never written to our database.</li>
 <li><strong>Files (/scanfile and Premium file scans):</strong> the file is downloaded into memory to calculate its fingerprint (hash), then discarded. Only the fingerprint is checked, locally and with abuse.ch ThreatFox. Files are not uploaded anywhere.</li>
 <li><strong>Links (/scanurl and Premium link scans):</strong> links may be checked against our local lists and sent to abuse.ch ThreatFox.</li>
-<li><strong>Member joins:</strong> join times and account creation dates are used in memory to detect raids and new accounts.</li>
+<li><strong>Member joins and leaves:</strong> join times, leave times and account creation dates are used in memory to detect raids, brand-new accounts and hit-and-run accounts.</li>
+<li><strong>Teen Shield and Game Scam Shield checks:</strong> messages are checked in memory for lure wording, contact info, threats and requests for passwords or login codes. Nothing is saved unless something is flagged, and then only the record described above.</li>
+<li><strong>Evidence packets (&ldquo;Save evidence&rdquo;):</strong> user and message IDs, links, times and the message text are shown only to the moderator who asks. The packet isn&rsquo;t saved.</li>
+<li><strong>Help messages:</strong> if someone writes about suicide or self-harm, the Bot may send them a private message with crisis resources (such as 988). The Bot doesn&rsquo;t save what they wrote. The &ldquo;I need help&rdquo; panel stores nothing unless the member chooses &ldquo;Let a mod know,&rdquo; and then only their user ID is shared with moderators.</li>
 </ul>
 
 <h2>3. Payments</h2>
@@ -136,11 +144,12 @@ code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padd
 <li><strong>Have I Been Pwned</strong> (password hash prefix), <strong>XposedOrNot</strong> (emails you check), and <strong>abuse.ch ThreatFox</strong> (links and file fingerprints), only when the related feature is used;</li>
 <li>authorities, if required by law.</li>
 </ul>
-<p>Server moderators can see incident logs and quiz leaderboards for their own server.</p>
+<p>Server moderators can see incident logs, alerts (including member report copies) and quiz leaderboards for their own server. Moderators may choose to report something to Discord, NCMEC&rsquo;s CyberTipline or police; those reports are made by the moderators, not by CyberSentry.</p>
 
 <h2>5. How long we keep it</h2>
 <ul>
 <li>Incident logs: 90 days.</li>
+<li>Teen Shield, Safety Scan and member-report records: 30 days.</li>
 <li>Server settings and quiz points: until the Bot is removed from the server, or you delete them.</li>
 <li>When the Bot is removed from a server, all of that server&rsquo;s stored data is deleted.</li>
 </ul>
@@ -158,6 +167,7 @@ code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padd
 
 <h2>8. Children</h2>
 <p>The Service follows Discord&rsquo;s age requirements and is not directed at children under 13. We don&rsquo;t knowingly collect data from children under 13. If you believe we have, contact us and we&rsquo;ll delete it.</p>
+<p>Teen Shield is built to help protect teens (13&ndash;17) on Discord. It keeps as little as possible: no message text in its records, no images, no ages, IDs or face scans, and its records are deleted after 30 days. Age checks are handled by Discord, never by CyberSentry.</p>
 
 <h2>9. Changes</h2>
 <p>We&rsquo;ll update the date above when this policy changes and post a notice for important changes.</p>
